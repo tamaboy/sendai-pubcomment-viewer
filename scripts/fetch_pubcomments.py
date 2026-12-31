@@ -5,8 +5,9 @@ import hashlib
 import json
 import re
 import sys
+import time
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -16,24 +17,40 @@ TARGET_URL = (
 )
 OUT_PATH = Path("comments.json")
 JST = dt.timezone(dt.timedelta(hours=9))
+MAX_DETAIL_FETCHES = 60
 
 HEADERS = {
-    "User-Agent": "sendai-pubcomment-viewer/1.0 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
+    "User-Agent": "sendai-pubcomment-viewer/1.1 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
 }
 
+DATE_PATTERN = re.compile(
+    r"(?:(?:令和|R)\s*\d+\s*年|\d{4}\s*年)\s*\d{1,2}\s*月\s*\d{1,2}\s*日"
+)
 
-def parse_reiwa_date(text: str) -> str | None:
-    """令和X年Y月Z日 / R_X.Y.Z などを YYYY-MM-DD に変換（取れなければ None）。"""
-    m = re.search(r"(?:令和|R)\s*(\d+)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
-    if not m:
-        return None
-    year = 2018 + int(m.group(1))
-    month = int(m.group(2))
-    day = int(m.group(3))
-    try:
-        return dt.date(year, month, day).isoformat()
-    except ValueError:
-        return None
+
+def parse_jp_date(text: str) -> dt.date | None:
+    """令和X年Y月Z日 / R_X.Y.Z / YYYY年M月D日 を date に変換。"""
+    m_reiwa = re.search(r"(?:令和|R)\s*(\d+)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
+    if m_reiwa:
+        year = 2018 + int(m_reiwa.group(1))
+        month = int(m_reiwa.group(2))
+        day = int(m_reiwa.group(3))
+        try:
+            return dt.date(year, month, day)
+        except ValueError:
+            return None
+
+    m_ad = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
+    if m_ad:
+        year = int(m_ad.group(1))
+        month = int(m_ad.group(2))
+        day = int(m_ad.group(3))
+        try:
+            return dt.date(year, month, day)
+        except ValueError:
+            return None
+
+    return None
 
 
 def guess_category(title: str, context: str) -> str:
@@ -51,12 +68,103 @@ def guess_category(title: str, context: str) -> str:
     return "その他"
 
 
-def extract_items(html: str) -> list[dict]:
+def is_html_sendai_url(url: str) -> bool:
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        return False
+    if not parsed.netloc.endswith("city.sendai.jp"):
+        return False
+    if parsed.path.lower().endswith((".pdf", ".xlsx", ".xls", ".doc", ".docx", ".zip")):
+        return False
+    return True
+
+
+def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, str | None, bool, str]:
+    """
+    個別ページから (startDate, endDate, is_closed, summary) を抽出する。
+    is_closed が True の場合は募集終了・結果公表とみなす。
+    """
     soup = BeautifulSoup(html, "html.parser")
+    main = soup.find("main") or soup
+    text = " ".join(main.get_text(" ", strip=True).split())
+
+    # 「意見募集は終了しました」「結果の公表」などの強い終了サイン
+    closed_patterns = [
+        r"意見募集は終了",
+        r"募集を終了",
+        r"受付は終了",
+        r"パブリックコメントの結果",
+        r"意見募集の結果",
+    ]
+    has_closed_phrase = any(re.search(p, text) for p in closed_patterns)
+
+    # 募集期間・締切周辺を優先的に抜く
+    period_chunks: list[str] = []
+    for m in re.finditer(
+        r"(?:募集期間|意見募集期間|実施期間|提出期限|募集期限|受付期間).{0,120}",
+        text,
+    ):
+        period_chunks.append(m.group(0))
+
+    target_text = " / ".join(period_chunks) if period_chunks else text[:2000]
+
+    dates: list[dt.date] = []
+    for raw in DATE_PATTERN.findall(target_text):
+        d = parse_jp_date(raw)
+        if d:
+            dates.append(d)
+
+    # 重複除去しつつ順序維持
+    unique_dates: list[dt.date] = []
+    for d in dates:
+        if d not in unique_dates:
+            unique_dates.append(d)
+
+    start_date: dt.date | None = None
+    end_date: dt.date | None = None
+
+    if len(unique_dates) >= 2:
+        start_date, end_date = unique_dates[0], unique_dates[1]
+    elif len(unique_dates) == 1:
+        # 「〜まで」「期限」「締切」付近なら終了日、それ以外は開始日扱い
+        if re.search(r"(?:まで|期限|締切)", target_text):
+            end_date = unique_dates[0]
+        else:
+            start_date = unique_dates[0]
+
+    # 終了日が過去なら終了扱い
+    is_closed = bool(end_date and end_date < today)
+    if has_closed_phrase and not re.search(r"これから実施|募集予定|令和\d+年\d+月\d+日から", text):
+        # 期間が取れていて未来日なら残す、取れなければ終了扱い
+        if not (end_date and end_date >= today):
+            is_closed = True
+
+    summary = text[:180]
+    return (
+        start_date.isoformat() if start_date else None,
+        end_date.isoformat() if end_date else None,
+        is_closed,
+        summary,
+    )
+
+
+def fetch_html(url: str) -> str | None:
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=25)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding or "utf-8"
+        return resp.text
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch {url}: {exc}", file=sys.stderr)
+        return None
+
+
+def extract_items(index_html: str) -> list[dict]:
+    soup = BeautifulSoup(index_html, "html.parser")
     main = soup.find("main") or soup
     today = dt.datetime.now(JST).date()
 
-    items: list[dict] = []
+    candidates: list[tuple[str, str, str]] = []
     seen_urls: set[str] = set()
 
     for a in main.find_all("a", href=True):
@@ -68,37 +176,43 @@ def extract_items(html: str) -> list[dict]:
             continue
 
         url = urljoin(TARGET_URL, href)
-        if url == TARGET_URL or url in seen_urls:
+        if url == TARGET_URL or url in seen_urls or not is_html_sendai_url(url):
             continue
 
-        # 他の案件の日付まで拾わないよう、最小単位の親要素（li / tr / dd / p）だけに絞る
+        if any(k in title for k in ("手続きの概要", "メール配信", "LINE公式", "ページトップ", "一覧へ戻る")):
+            continue
+        if not re.search(r"パブリックコメント|意見募集|案|計画|条例|方針|募集", title):
+            continue
+
         parent = a.find_parent(["li", "tr", "dd", "p"])
         context = " ".join(parent.get_text(" ", strip=True).split()) if parent else title
 
-        # 案内・ナビリンクの除外
-        if any(k in title for k in ("手続きの概要", "メール配信", "LINE公式", "ページトップ", "一覧へ戻る")):
-            continue
-        if not (
-            re.search(r"パブリックコメント|意見募集|案|計画|条例|方針", title)
-            or re.search(r"令和\s*\d+\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日", context)
-        ):
-            continue
+        seen_urls.add(url)
+        candidates.append((title, url, context))
 
-        dates = re.findall(
-            r"(?:令和|R)\s*\d+\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日", context
-        )
-        start_date = parse_reiwa_date(dates[0]) if len(dates) >= 1 else None
-        end_date = parse_reiwa_date(dates[1]) if len(dates) >= 2 else (
-            parse_reiwa_date(dates[0]) if len(dates) == 1 else None
-        )
+    items: list[dict] = []
+    fetched = 0
 
-        # 終了日が過去（今日より前）の案件は除外する
-        if end_date:
-            try:
-                if dt.date.fromisoformat(end_date) < today:
-                    continue
-            except ValueError:
-                pass
+    for title, url, context in candidates:
+        if fetched >= MAX_DETAIL_FETCHES:
+            break
+
+        detail_html = fetch_html(url)
+        fetched += 1
+        time.sleep(0.25)
+
+        start_date: str | None = None
+        end_date: str | None = None
+        summary = context[:180] if context != title else ""
+
+        if detail_html:
+            start_date, end_date, is_closed, detail_summary = extract_period_from_detail(
+                detail_html, today
+            )
+            if is_closed:
+                continue
+            if detail_summary:
+                summary = detail_summary
 
         item_id = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
         items.append(
@@ -106,28 +220,24 @@ def extract_items(html: str) -> list[dict]:
                 "id": f"sendai-{item_id}",
                 "title": title,
                 "department": "仙台市",
-                "category": guess_category(title, context),
+                "category": guess_category(title, f"{context} {summary}"),
                 "startDate": start_date,
                 "endDate": end_date,
                 "url": url,
-                "summary": context[:180] if context != title else "",
+                "summary": summary,
             }
         )
-        seen_urls.add(url)
 
     return items
 
 
 def main() -> int:
-    try:
-        resp = requests.get(TARGET_URL, headers=HEADERS, timeout=30)
-        resp.raise_for_status()
-        resp.encoding = resp.apparent_encoding or "utf-8"
-    except Exception as exc:
-        print(f"[WARN] Failed to fetch target page: {exc}", file=sys.stderr)
-        return 0  # 既存 comments.json を維持
+    index_html = fetch_html(TARGET_URL)
+    if not index_html:
+        print("[WARN] Failed to fetch index page; keeping existing comments.json", file=sys.stderr)
+        return 0
 
-    items = extract_items(resp.text)
+    items = extract_items(index_html)
     if not items:
         print("[WARN] No items extracted; keeping existing comments.json", file=sys.stderr)
         return 0
