@@ -214,4 +214,512 @@
     }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill {
-      font-size: 0.
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--muted-soft);
+      color: var(--text);
+    }
+    .pill.urgent { background: var(--danger-soft); color: var(--danger); }
+    .pill.open { background: var(--ok-soft); color: var(--ok); }
+    .pill.cat { background: var(--accent-soft); color: var(--accent); }
+    .days { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+    .days.urgent { color: var(--danger); }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    .meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .summary-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #2b3844;
+    }
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #f0f4f8;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .ext-link:hover { opacity: 0.92; }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0;
+      max-width: 640px;
+      width: calc(100% - 24px);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .modal-body { padding: 18px; display: grid; gap: 12px; }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+    .footer-inner ul { margin: 8px 0 0; padding-left: 20px; }
+    .footer-inner li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="notice-bar" role="region" aria-label="非公式案内と更新日時">
+    <div class="notice-inner">
+      <div>
+        <span class="badge-unofficial">非公式</span>
+        本サイトは仙台市公式ではありません。募集内容・提出方法・正確な締切は必ず
+        <a href="https://www.city.sendai.jp/" target="_blank" rel="noopener noreferrer">仙台市公式ホームページ</a>
+        をご確認ください。
+      </div>
+      <div class="updated-pill">
+        最終更新: <span id="last-updated">読み込み中...</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>仙台市パブリックコメント一覧</h1>
+        <p class="subtitle">締切順ソート・分野フィルタ・残り日数表示（非公式ビューワー）</p>
+      </div>
+      <div class="actions">
+        <button id="reload-btn" type="button">JSONを再取得</button>
+        <label class="file-label">
+          JSONファイル読込
+          <input id="file-input" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="paste-btn" type="button">JSON貼付</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary" id="summary" aria-label="件数サマリー"></section>
+
+    <section class="controls" aria-label="絞り込みと並び替え">
+      <div class="controls-row">
+        <input id="search-input" type="search" placeholder="案件名・担当課・概要で検索..." />
+        <select id="status-select" aria-label="ステータス">
+          <option value="all">すべてのステータス</option>
+          <option value="today">本日締切</option>
+          <option value="soon">締切間近（7日以内）</option>
+          <option value="open">募集中</option>
+          <option value="upcoming">受付開始前</option>
+          <option value="closed">受付終了</option>
+        </select>
+        <select id="sort-select" aria-label="並び替え">
+          <option value="deadline-asc">締切が近い順</option>
+          <option value="deadline-desc">締切が遅い順</option>
+          <option value="title-asc">案件名順</option>
+        </select>
+      </div>
+      <div class="chips" id="category-chips" aria-label="分野フィルタ"></div>
+    </section>
+
+    <div class="source-note" id="source-note"></div>
+    <section class="list" id="list" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>ご利用にあたっての注意（免責事項）</strong>
+      <ul>
+        <li>掲載している案件名・募集期間・リンク等は公開情報を元に自動・手動で整理したものであり、取得遅延や解析誤差が含まれる場合があります。</li>
+        <li>意見提出の可否や締切判定は、必ず仙台市公式ページおよび各案件の募集要項を正としてください。</li>
+        <li>本サイトは仙台市が運営・後援するものではありません。</li>
+        <li>
+          表示不具合や誤記の報告は
+          <a href="https://github.com/tamaboy/sendai-pubcomment-viewer/issues" target="_blank" rel="noopener noreferrer">GitHub Issues（連絡窓口）</a>
+          までお知らせください。
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="paste-dialog">
+    <form method="dialog" class="modal-body">
+      <strong>JSONを貼り付けて反映</strong>
+      <p class="subtitle"><code>{ "updated_at": "...", "items": [...] }</code> または配列形式に対応しています。</p>
+      <textarea id="paste-textarea" placeholder='{"updated_at":"2026-12-20T08:00:00+09:00","items":[...]}'></textarea>
+      <div class="actions" style="justify-content:flex-end;">
+        <button type="button" id="cancel-paste-btn">キャンセル</button>
+        <button type="button" class="primary" id="apply-paste-btn">反映する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const SAMPLE_DATA = {
+      updated_at: null,
+      items: [
+        {
+          id: "sample-1",
+          title: "仙台市公共施設再編・長寿命化計画（第2期）（案）",
+          department: "財政局 資産マネジメント部",
+          category: "都市基盤・施設",
+          startDate: "2026-11-20",
+          endDate: "2026-12-20",
+          url: "https://www.city.sendai.jp/",
+          summary: "サンプルデータ：老朽化公共建築の更新方針案です。"
+        },
+        {
+          id: "sample-2",
+          title: "定禅寺通・青葉通における歩行者空間利活用ガイドライン（案）",
+          department: "建設局 百年の杜推進室",
+          category: "まちづくり・道路",
+          startDate: "2026-11-25",
+          endDate: "2026-12-24",
+          url: "https://www.city.sendai.jp/",
+          summary: "サンプルデータ：街路空間の滞留環境と管理ルール案です。"
+        },
+        {
+          id: "sample-3",
+          title: "仙台市地域資源アーカイブ・デジタル公開推進方針（案）",
+          department: "市民局 文化振興課",
+          category: "文化・教育",
+          startDate: "2026-12-01",
+          endDate: "2027-01-15",
+          url: "https://www.city.sendai.jp/",
+          summary: "サンプルデータ：地域資料の保存・公開推進方針案です。"
+        },
+        {
+          id: "sample-4",
+          title: "仙台市循環型調達・リユース推進マニュアル改定（案）",
+          department: "環境局 廃棄物政策課",
+          category: "環境・生活",
+          startDate: "2026-10-15",
+          endDate: "2026-11-30",
+          url: "https://www.city.sendai.jp/",
+          summary: "サンプルデータ：受付終了のテスト案件です。"
+        }
+      ]
+    };
+
+    const state = {
+      items: [],
+      category: "all",
+      status: "all",
+      sort: "deadline-asc",
+      query: "",
+      sourceLabel: ""
+    };
+
+    function todayJstDate() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === "year").value;
+      const m = parts.find(p => p.type === "month").value;
+      const d = parts.find(p => p.type === "day").value;
+      return new Date(`${y}-${m}-${d}T00:00:00+09:00`);
+    }
+
+    function diffDaysFromToday(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(`${dateStr}T00:00:00+09:00`);
+      if (Number.isNaN(target.getTime())) return null;
+      const msPerDay = 86400000;
+      return Math.round((target.getTime() - todayJstDate().getTime()) / msPerDay);
+    }
+
+    function getStatus(item) {
+      const startDiff = diffDaysFromToday(item.startDate);
+      const endDiff = diffDaysFromToday(item.endDate);
+      if (startDiff !== null && startDiff > 0) return { key: "upcoming", label: "受付開始前", days: endDiff };
+      if (endDiff === null) return { key: "open", label: "期間未定", days: null };
+      if (endDiff < 0) return { key: "closed", label: "受付終了", days: endDiff };
+      if (endDiff === 0) return { key: "today", label: "本日締切", days: 0 };
+      if (endDiff <= 7) return { key: "soon", label: "締切間近", days: endDiff };
+      return { key: "open", label: "募集中", days: endDiff };
+    }
+
+    function setLastUpdatedLabel(isoString, isSample = false) {
+      const el = document.getElementById("last-updated");
+      if (isSample) {
+        el.textContent = "サンプルデータ表示中";
+        return;
+      }
+      const d = isoString ? new Date(isoString) : null;
+      if (!d || Number.isNaN(d.getTime())) {
+        el.textContent = "日時不明";
+        return;
+      }
+      const formatted = new Intl.DateTimeFormat("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Tokyo"
+      }).format(d);
+      el.textContent = `${formatted} JST`;
+    }
+
+    function normalizePayload(raw) {
+      if (Array.isArray(raw)) {
+        return { updated_at: null, items: raw };
+      }
+      if (raw && typeof raw === "object" && Array.isArray(raw.items)) {
+        return { updated_at: raw.updated_at || null, items: raw.items };
+      }
+      throw new Error("JSONは配列または { updated_at, items } 形式である必要があります。");
+    }
+
+    function applyDataset(raw, { isSample = false, sourceLabel = "" } = {}) {
+      const normalized = normalizePayload(raw);
+      state.items = normalized.items;
+      state.category = "all";
+      state.sourceLabel = sourceLabel;
+      setLastUpdatedLabel(normalized.updated_at, isSample);
+      render();
+    }
+
+    async function loadRemoteCommentsJson() {
+      try {
+        const res = await fetch("./comments.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const normalized = normalizePayload(data);
+        if (normalized.items.length === 0) throw new Error("items is empty");
+        applyDataset(normalized, {
+          isSample: false,
+          sourceLabel: "データソース: ./comments.json（自動取得）"
+        });
+        return true;
+      } catch (err) {
+        applyDataset(SAMPLE_DATA, {
+          isSample: true,
+          sourceLabel: `データソース: 内蔵サンプル（./comments.json を読み込めなかったためフォールバック表示中: ${err.message}）`
+        });
+        return false;
+      }
+    }
+
+    function renderSummary() {
+      const counts = { all: state.items.length, today: 0, soon: 0, open: 0, closed: 0 };
+      for (const item of state.items) {
+        const st = getStatus(item).key;
+        if (st === "today") counts.today++;
+        else if (st === "soon") counts.soon++;
+        else if (st === "open" || st === "upcoming") counts.open++;
+        else if (st === "closed") counts.closed++;
+      }
+
+      const defs = [
+        { key: "all", label: "全案件", val: counts.all },
+        { key: "today", label: "本日締切", val: counts.today },
+        { key: "soon", label: "7日以内", val: counts.soon },
+        { key: "open", label: "受付中・予定", val: counts.open },
+        { key: "closed", label: "受付終了", val: counts.closed }
+      ];
+
+      const container = document.getElementById("summary");
+      container.innerHTML = defs.map(d => `
+        <button type="button" class="stat-card ${state.status === d.key ? "active" : ""}" data-status="${d.key}">
+          <div class="stat-label">${d.label}</div>
+          <div class="stat-value">${d.val}</div>
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".stat-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.status = btn.dataset.status;
+          document.getElementById("status-select").value = state.status;
+          renderList();
+          renderSummary();
+        });
+      });
+    }
+
+    function renderCategories() {
+      const cats = ["all", ...new Set(state.items.map(i => i.category).filter(Boolean))];
+      const el = document.getElementById("category-chips");
+      el.innerHTML = cats.map(c => `
+        <button type="button" class="chip ${state.category === c ? "active" : ""}" data-cat="${escapeHtml(c)}">
+          ${c === "all" ? "すべての分野" : escapeHtml(c)}
+        </button>
+      `).join("");
+
+      el.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderList();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+      const q = state.query.trim().toLowerCase();
+      let filtered = state.items.filter(item => {
+        const st = getStatus(item).key;
+        if (state.status !== "all") {
+          if (state.status === "open") {
+            if (st !== "open" && st !== "upcoming") return false;
+          } else if (st !== state.status) {
+            return false;
+          }
+        }
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (q) {
+          const hay = `${item.title || ""} ${item.department || ""} ${item.category || ""} ${item.summary || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.sort === "title-asc") {
+          return (a.title || "").localeCompare(b.title || "", "ja");
+        }
+        const da = a.endDate ? new Date(`${a.endDate}T00:00:00+09:00`).getTime() : Number.POSITIVE_INFINITY;
+        const db = b.endDate ? new Date(`${b.endDate}T00:00:00+09:00`).getTime() : Number.POSITIVE_INFINITY;
+        return state.sort === "deadline-desc" ? db - da : da - db;
+      });
+
+      document.getElementById("source-note").textContent =
+        `${state.sourceLabel} ／ 表示件数: ${filtered.length}件`;
+
+      const listEl = document.getElementById("list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card">条件に一致する案件はありません。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const st = getStatus(item);
+        const isUrgent = st.key === "today" || st.key === "soon";
+        const daysText =
+          st.days === null ? "" :
+          st.days === 0 ? "残り 0日（本日締切）" :
+          st.days > 0 ? `残り ${st.days}日` : `${Math.abs(st.days)}日前に終了`;
+
+        const period = [item.startDate || "未定", item.endDate || "未定"].join(" 〜 ");
+        const safeUrl = /^https?:\/\//i.test(item.url || "") ? item.url : "https://www.city.sendai.jp/";
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="badges">
+                <span class="pill ${isUrgent ? "urgent" : st.key === "open" ? "open" : ""}">${escapeHtml(st.label)}</span>
+                ${item.category ? `<span class="pill cat">${escapeHtml(item.category)}</span>` : ""}
+              </div>
+              <div class="days ${isUrgent ? "urgent" : ""}">${escapeHtml(daysText)}</div>
+            </div>
+            <h2>${escapeHtml(item.title)}</h2>
+            <div class="meta">
+              <span>担当: ${escapeHtml(item.department || "仙台市")}</span>
+              <span>募集期間: ${escapeHtml(period)}</span>
+            </div>
+            ${item.summary ? `<p class="summary-text">${escapeHtml(item.summary)}</p>` : ""}
+            <div class="card-footer">
+              <span>※ 外部サイト（仙台市公式ページ）が開きます</span>
+              <a class="ext-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">公式ページを確認</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderSummary();
+      renderCategories();
+      renderList();
+    }
+
+    document.getElementById("reload-btn").addEventListener("click", loadRemoteCommentsJson);
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.query = e.target.value;
+      renderList();
+    });
+    document.getElementById("status-select").addEventListener("change", e => {
+      state.status = e.target.value;
+      renderSummary();
+      renderList();
+    });
+    document.getElementById("sort-select").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderList();
+    });
+
+    document.getElementById("file-input").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        applyDataset(parsed, { isSample: false, sourceLabel: `データソース: ファイル読込（${file.name}）` });
+      } catch (err) {
+        alert(`JSONの読み込みに失敗しました: ${err.message}`);
+      }
+      e.target.value = "";
+    });
+
+    const dialog = document.getElementById("paste-dialog");
+    document.getElementById("paste-btn").addEventListener("click", () => dialog.showModal());
+    document.getElementById("cancel-paste-btn").addEventListener("click", () => dialog.close());
+    document.getElementById("apply-paste-btn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("paste-textarea").value);
+        applyDataset(parsed, { isSample: false, sourceLabel: "データソース: 手動貼付JSON" });
+        dialog.close();
+      } catch (err) {
+        alert(`JSONの解析に失敗しました: ${err.message}`);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", loadRemoteCommentsJson);
+  </script>
+</body>
+</html>
