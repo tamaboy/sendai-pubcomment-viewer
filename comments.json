@@ -1,55 +1,796 @@
 {
-  "updated_at": "2026-12-20T08:00:00+09:00",
+  "updated_at": "2026-12-31T13:35:23+09:00",
+  "source_url": "https://www.city.sendai.jp/kochotoke-kocho/shise/koho/kocho/sonota/comment/index.html",
   "items": [
     {
-      "id": "pubcomment-2026-01",
-      "title": "仙台市公共施設再編・長寿命化計画（第2期）（案）",
-      "department": "財政局 資産マネジメント部",
-      "category": "都市基盤・施設",
-      "startDate": "2026-11-20",
-      "endDate": "2026-12-20",
-      "url": "https://www.city.sendai.jp/example/pubcomment-2026-01.html",
-      "summary": "老朽化が進む公共建築の更新優先順位と複合化の基本方針を整理する計画案（テスト用サンプル）。"
+      "id": "sendai-939ac1117bb9",
+      "title": "その他広聴（パブリックコメント・市政出前講座・広聴相談事業年報）",
+      "department": "仙台市",
+      "category": "その他",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.city.sendai.jp/kochotoke-kocho/shise/koho/kocho/sonota/index.html",
+      "summary": "ホーム > 市政情報 > 広報・広聴 > 広聴 > その他広聴（パブリックコメント・市政出前講座・広聴相談事業年報） > パブリックコメント手続き"
     },
     {
-      "id": "pubcomment-2026-02",
-      "title": "定禅寺通・青葉通における歩行者空間利活用ガイドライン（案）",
-      "department": "建設局 百年の杜推進室",
+      "id": "sendai-462871b44ae4",
+      "title": "「仙台市文化財保存活用地域計画」（中間案）",
+      "department": "仙台市",
       "category": "まちづくり・道路",
-      "startDate": "2026-11-25",
-      "endDate": "2026-12-24",
-      "url": "https://www.city.sendai.jp/example/pubcomment-2026-02.html",
-      "summary": "街路空間の滞留環境やイベント・植栽管理のルールを定めるガイドライン案（テスト用サンプル）。"
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kanri/tiikikeikaku-public-comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
     },
     {
-      "id": "pubcomment-2026-03",
-      "title": "仙台市地域資源アーカイブ・デジタル公開推進方針（案）",
-      "department": "市民局 文化振興課",
-      "category": "文化・教育",
-      "startDate": "2026-12-01",
-      "endDate": "2027-01-15",
-      "url": "https://www.city.sendai.jp/example/pubcomment-2026-03.html",
-      "summary": "地域資料の保存・利活用やメタデータ整備の方向性を示す方針案（テスト用サンプル）。"
+      "id": "sendai-d18ccbbf9f20",
+      "title": "市バス路線のあり方に係る基本方針（中間案）（外部サイトへリンク）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.kotsu.city.sendai.jp/kigyou/keieikaizen/bus_saihen/publiccomment",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
     },
     {
-      "id": "pubcomment-2026-04",
-      "title": "市立学校施設改修における環境配慮・省エネ基準（案）",
-      "department": "教育局 学校施設課",
-      "category": "文化・教育",
-      "startDate": "2026-12-26",
-      "endDate": "2027-01-29",
-      "url": "https://www.city.sendai.jp/example/pubcomment-2026-04.html",
-      "summary": "断熱改修や設備更新時の省エネ性能目標を定める基準案（テスト用サンプル）。"
+      "id": "sendai-d574eeb1788f",
+      "title": "青葉通エリア空間構想（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kukakuseri/aobadoriarikata/kukankoso/chukanan.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
     },
     {
-      "id": "pubcomment-2026-05",
-      "title": "仙台市循環型調達・リユース推進マニュアル改定（案）",
-      "department": "環境局 廃棄物政策課",
-      "category": "環境・生活",
-      "startDate": "2026-10-15",
-      "endDate": "2026-11-30",
-      "url": "https://www.city.sendai.jp/example/pubcomment-2026-05.html",
-      "summary": "備品・什器の再使用や再生材活用の基準を見直す改定案（テスト用サンプル・受付終了）。"
+      "id": "sendai-67d11ecfcfd3",
+      "title": "「（仮称）仙台市手話言語条例」中間案（外部サイトへリンク）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.gikai.city.sendai.jp/publicity/topics/public_comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-b16639250495",
+      "title": "「仙台市太陽光発電事業の健全かつ適正な導入、運用等の促進に関する条例」の改正素案について",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kankyochose/kurashi/machi/kankyohozen/kurashi/taiyokojorei/taiyoko_ikenbosyu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-aebfa97924f2",
+      "title": "仙台市地域防災計画（修正案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kekaku/kurashi/anzen/saigaitaisaku/torikumi/kekaku/kekka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-1b9658994f89",
+      "title": "仙台市国土強靱化地域計画（修正案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/machizukuri-kakuka/shise/zaise/kekaku/kyoujinka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-a14048ad9abf",
+      "title": "仙台市図書館振興計画2022中間見直し（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kikakune/keikaku2022/chukanminaosi_ikenboshukekka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-2421e5d55a82",
+      "title": "宮城総合支所庁舎等建替基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/aoba-somu-somu/miyasou-somu-r7-2tatekae.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-a444136dc4fd",
+      "title": "（仮称）仙台市バリアフリーマスタープラン（移動等円滑化促進方針）中間案に関する意見の募集について",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kotsu-suishin/kurashi/machi/kotsu/kekakunado/barrier-free/master-plan.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-e30a1bacbff0",
+      "title": "仙台市営住宅の整備及び管理の基本方針（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/jutakutaisaku/public-comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-b4e6fd0e90f3",
+      "title": "仙台市教育構想2026（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kyoiku-somu-chose/kurashi/manabu/kyoiku/inkai/shisaku/basic/public_kousou2026.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-b754781e8a74",
+      "title": "仙台城大手門復元基本構想（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/shisekichosa/kurashi/manabu/kyoiku/inkai/bunkazai/bunkazai/joseki/public_comment_otemon_houkoku.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-855637d0deae",
+      "title": "史跡仙台郡山官衙遺跡群整備基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/sebikatsuyo/koriyamaiseki-plan-comment-result.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-c389932fecfc",
+      "title": "仙台市の男女共同参画推進のための計画のあり方について（中間報告）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/danjo-kikaku/kurashi/manabu/danjo/torikumi/r7ikenboshu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-9c1e96898828",
+      "title": "仙台市耐震改修促進計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kenchikubosai/taishinkaisyuusokushin.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-7409ad8aa6af",
+      "title": "仙台市中央卸売市場再整備基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/chuo-kanri/saiseibi/ikenbosyu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-5b14a02852c4",
+      "title": "仙台市新型インフルエンザ等対策行動計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kikikanri/infulu/koudoukeikaku.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-0c09ef3700e6",
+      "title": "「仙台市協働まちづくり推進プラン2026」中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kyodosuishin/kurashi/manabu/npo/shingikai/kekaku/planpubliccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-d903f3e33c0a",
+      "title": "仙台市安全安心街づくり基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/shiminsekatsu/kurashi/anzen/anzen/machi/torikumi/kihonkeikaku-chukananikenboshu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-48acfe2aeb13",
+      "title": "仙台市自転車の安全な利活用推進計画2026-2030（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/jitensha/r7ikenbosyu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-f9662a05e60b",
+      "title": "仙台市学校プールと水泳授業のあり方についての基本的な方針（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/hokentaiku/puruarikata.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-b94aedccf830",
+      "title": "仙台市消費生活基本計画・消費者教育推進計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/sekatsu/kurashi/tetsuzuki/shohi/r7ikenboshukekka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-1b5f48501e3e",
+      "title": "仙台市における建築物への再生可能エネルギー利用設備の設置促進に関する計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kenchikushido-kanri/shouene/shouene/sokusinkeikakuikenbosyuu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-2ed8fb6cee06",
+      "title": "（仮称）西公園屋内遊び場基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kosodate-suishin/kurashi/kenkotofukushi/kosodate/shisaku/okunaiasobiba-r07ikenbosyu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-a22895d6680c",
+      "title": "仙台市交通事業経営計画2026-2035（中間案）（外部サイトへリンク）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.kotsu.city.sendai.jp/kigyou/keieikaizen/managerial-betterment-effort_2026-2035_publiccomment/",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-8a9f6f44806a",
+      "title": "駐車場附置義務条例の見直し案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kotsu-suishin/kurashi/machi/kotsu/chushajo/fuchigimu/minaoshi.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-bf3498fb29b5",
+      "title": "「杜の都環境プラン（仙台市環境基本計画）」改定中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kankyo-chose/kurashi/machi/kankyohozen/chosa/morinomiyako/r7chukanan-boshu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-0d95139f0094",
+      "title": "「仙台市地球温暖化対策推進計画」改定中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/ondanka/kurashi/machi/kankyohozen/chosa/suishin/r7chukanan-boshu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-61cec7a8b986",
+      "title": "新築建築物への太陽光発電導入・高断熱化促進制度中間案について",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/ondanka/kurashi/machi/kankyohozen/chosa/sokushinseido.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-f577d6e5ce16",
+      "title": "「仙台市一般廃棄物処理基本計画」改定中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kikakukehatsu/kihonkeikaku_r7ikenboshu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-eef6a62d7023",
+      "title": "仙台市マンション管理適正化推進計画（改定中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/jutakutaisaku/kurashi/machi/sumai/sumai/mansiontekiseika/public-comment07.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-fc02f70a6e3e",
+      "title": "仙台市下水道マスタープラン（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "http://www.city.sendai.jp/gesuido-kekaku/kurashi/machi/lifeline/gesuido/gesuido/gaiyo/planchukan.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-59f306328651",
+      "title": "広瀬川創生プラン2025-2034（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/hirosegawasose/kurashi/shizen/midori/midori/hirosegawa/index.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-e00926f388ff",
+      "title": "今泉工場建替基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kensetsudai2/imaizumi_rebuild/plan_publiccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-40868a85ded9",
+      "title": "宮城総合支所庁舎等建替基本構想（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/aoba-somu-somu/miyasou-somu-r6tatekae.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-dab374777d9a",
+      "title": "（仮称）せんだいこども若者プラン2025",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kodomo-kikaku/kurashi/kenkotofukushi/kosodate/keikaku/plan2025/public-comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-ea901507a5bb",
+      "title": "仙台市地域防災計画（修正案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "http://www.city.sendai.jp/kekaku/kurashi/anzen/saigaitaisaku/torikumi/kekaku/kekka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-bba3b0066f98",
+      "title": "仙台市学校給食施設基本方針（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kyushokushisetsu/shisetsu/shisetsuhoshin.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-2499f3f24c61",
+      "title": "仙台市地域地区等見直し候補地区（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/chiikikekaku/kurashi/machi/kaihatsu/toshikekaku/aramashi/chiikichiku/minaosi/minaosikouhochiku.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-9f190909b786",
+      "title": "（仮称）仙台市観光戦略2027（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kankokikaku/senryaku-sakutei.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-754cb757aeb6",
+      "title": "一時保護施設の設備及び運営に関する基準について",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/jido-hogoshien/ichiho.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-1c19743d1aa1",
+      "title": "（仮称）仙台市ダイバーシティ推進指針（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kikaku-suishin/diversitypromotionalguidelines.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-3007588def31",
+      "title": "今後の交流人口拡大施策及び財源確保の方向性（案）に係る市民意見募集",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/contentsoushutsu/kouryuujinkoukakudai_public_comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-54e1da663260",
+      "title": "「宅地造成及び特定盛土等規制法」に基づく規制区域（中間案）及び法施行条例の改正事項（案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/shinsashidodaichi/jigyosha/taisaku/kaihatsu/kaihatsu/morido_public_comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-fb43c7559941",
+      "title": "（仮称）仙台市パートナーシップ宣誓制度骨子案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/danjo-kikaku/kurashi/manabu/danjo/torikumi/partnershipikenbosyu.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-f46d73de06d5",
+      "title": "仙台市公共施設総合マネジメントプラン（改訂中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/zaise-kokyo/shise/zaise/zaimu/zaise/management/puranpabukome.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-75df39ac76e1",
+      "title": "（仮称）仙台市犯罪被害者等支援条例骨子案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/shiminsekatsu/higaisyashien.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-4423f361d5ae",
+      "title": "仙台市地域地区等見直し方針（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/chiikikekaku/kurashi/machi/kaihatsu/toshikekaku/aramashi/chiikichiku/minaosi.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-66a454287c08",
+      "title": "（仮称）国際センター駅北地区複合施設基本計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/aobayamaeria/hukugoushisetsu/kentou/publiccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-b6a4904ce271",
+      "title": "「（仮称）仙台市医療政策基本方針」中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/iryosesaku/r5_houshin_pubcom.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-9ec354d1becc",
+      "title": "第3期仙台市地方創生総合戦略",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/machizukuri-kakuka/shise/zaise/kekaku/senryaku_iken.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-94181920011a",
+      "title": "仙台市子ども・子育て会議",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kodomo-suishin/arikatakenntou/kodomokosodate_pub.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-b61095aab90b",
+      "title": "仙台市社会福祉審議会児童福祉専門分科会",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kodomo-suishin/arikatakenntou/syakaihukushi_pub.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-0fcd74d5995d",
+      "title": "仙台市障害者保健福祉計画・仙台市障害福祉計画（第7期）・仙台市障害児福祉計画（第3期）中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kenko-kikaku/tyousa/keikaku7and3keikaku.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-9fccd32cac3a",
+      "title": "第2期仙台市自殺対策計画中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/chiikisekatsushien/kurashi/kenkotofukushi/jisatsutaisaku2ndterm.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-2c04dffcbfeb",
+      "title": "「仙台市いきいき市民健康プラン（第3期）」中間案及び「仙台市食育推進計画（第3期）」中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kenkosesaku-zoshin/kurashi/kenkotofukushi/kenkoiryo/keikaku/ikiikishimin/r5_public.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-3a8d5a88a7cd",
+      "title": "仙台市健やかな体の育成プラン2024（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/hokentaiku/sukopla/iken-kekka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-d01117cf4f06",
+      "title": "仙台市子ども読書活動推進計画2024（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kyoiku-kikaku/kurashi/manabu/kyoiku/inkai/joho/kodomodokusyo_publiccomment_result.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-9af14853e5ae",
+      "title": "史跡仙台郡山官衙遺跡群保存活用計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/sebikatsuyo/pabukomekekka.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-4a73ef594e56",
+      "title": "仙台市感染症予防計画(中間案)",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kenkoanzen-kansen/kurashi/kenkotofukushi/kenkoiryo/kansensho/publiccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-772c1b8ac585",
+      "title": "高齢者保健福祉計画・介護保険事業計画（令和6～8年度）中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/korekikaku-kikaku/koureisya-hokenhukusikeikaku-kaigohokenjigyoukeikaku/r9-11-tyuukanan.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-2e9aac339b32",
+      "title": "仙台市敬老乗車証制度の見直し（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/korekikaku-kikaku/joushasho/tyuukanan.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-c978000b4e07",
+      "title": "今泉工場建替基本構想（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kensetsudai2/imaizumi_rebuild/consept_publiccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-5b37db34aed8",
+      "title": "仙台市DX推進計画2024-2026（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/system/shise/security/johoka/dxplan20242026.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-8eb7c3c62f38",
+      "title": "仙台市適応指導センター条例の見直し（案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kurashi/manabu/kyoiku/inkai/kanren/ijimehutoukou/tekioupabukome.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-63d36ba3d2d8",
+      "title": "（仮称）国際センター駅北地区複合施設基本構想（中間案",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/shinsaifukko/hukugoushisetsu/kentou/kentoujyoukyou/publiccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-bc4fcde9852c",
+      "title": "仙台市確かな学力育成プラン2023（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/manabi/gakuryoku_plan_publiccomment_result.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-e6c9a94ceef2",
+      "title": "仙台市障害を理由とする差別をなくし障害のある人もない人も共に暮らしやすいまちをつくる条例の改正（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kenko-kikaku/jorei/minaoshi/pabukome.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-a5f8df8d70f1",
+      "title": "仙台・青葉山エリア文化観光交流ビジョン（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/shomu/aobayama/chukan-an.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-ac9f55e42a33",
+      "title": "仙台市立地適正化計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/toshi-kekakuchose/kurashi/machi/kaihatsu/toshikekaku/aramashi/ritteki_comment/2022.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-daae8dc71d27",
+      "title": "仙台市マンション管理適正化推進計画（中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/jutakutaisaku/kurashi/machi/sumai/sumai/mansiontekiseika/public-comment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-5252a5f93208",
+      "title": "仙台市「杜の都」景観計画（変更に係る中間案）",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kekan/jigyosha/taisaku/kenchiku/toshikekan/oshirase/publiccomment.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-916c28ec6c39",
+      "title": "令和3年度以前に結果を公表したものについては、こちらをご覧ください",
+      "department": "仙台市",
+      "category": "まちづくり・道路",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-24",
+      "url": "https://www.city.sendai.jp/kochotoke-kocho/kurashi/tetsuzuki/sodan/shise/tetsuzuki.html",
+      "summary": "仙台市では、市の基本的な計画等を策定する際にパブリックコメント手続きを実施しています。 パブリックコメント手続きは、市の基本的な計画等の策定過程において、案の段階でその趣旨、内容を公表し、広く市民の皆様から意見を募り、いただいた意見に対して市の考え方を公表するとともに、いただいた意見を考慮して最終案の策定を行うまでの一連の手続きをいいます。 詳しくは パブリ"
+    },
+    {
+      "id": "sendai-1f2f0c761c4b",
+      "title": "仙台市パブリックコメント手続きに関する実施要綱（PDF：74KB）",
+      "department": "仙台市",
+      "category": "その他",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.city.sendai.jp/kochotoke-kocho/shise/koho/kocho/sonota/comment/documents/20200512youkou.pdf",
+      "summary": ""
+    },
+    {
+      "id": "sendai-53c67b83229e",
+      "title": "仙台市パブリックコメント手続きに関する運用指針（PDF：247KB）",
+      "department": "仙台市",
+      "category": "その他",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.city.sendai.jp/kochotoke-kocho/shise/koho/kocho/sonota/comment/documents/pabcome_20230401.pdf",
+      "summary": ""
+    },
+    {
+      "id": "sendai-7403b1011827",
+      "title": "市役所案内図",
+      "department": "仙台市",
+      "category": "その他",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.city.sendai.jp/sesakukoho/kurashi/shisetsu/kokyo/shiyakusho/public-office/1312.html",
+      "summary": "各課の業務と連絡先 市役所案内図"
+    },
+    {
+      "id": "sendai-54c8aa912ed3",
+      "title": "市政・ホームページに関する ご意見・ご提案、お問い合わせ",
+      "department": "仙台市",
+      "category": "その他",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.city.sendai.jp/sesakukoho/shise/koho/koho/shise.html",
+      "summary": ""
     }
   ]
 }
