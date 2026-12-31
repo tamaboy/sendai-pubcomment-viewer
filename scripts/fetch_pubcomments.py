@@ -36,18 +36,19 @@ JST = dt.timezone(dt.timedelta(hours=9))
 MAX_DETAIL_FETCHES = 120
 
 HEADERS = {
-    "User-Agent": "sendai-pubcomment-viewer/1.3 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
+    "User-Agent": "sendai-pubcomment-viewer/1.4 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
 }
 
 DATE_PATTERN = re.compile(
     r"(?:(?:令和|R)\s*\d+\s*年|\d{4}\s*年)\s*\d{1,2}\s*月\s*\d{1,2}\s*日"
 )
 
-# 概要文から除外したいヘッダー・補助機能・定型文のキーワード
+# 概要文から除外したいヘッダー・補助機能・パンくず・定型文のキーワード
 NOISE_KEYWORDS = re.compile(
     r"JavaScript|本文へスキップ|閲覧補助機能|読み上げ|色合い変更|文字の大きさ|サイト内検索|"
     r"ページトップ|お問い合わせ先|Adobe Reader|PDF形式のファイル|外部サイトへリンク|"
-    r"著作権|免責事項|プライバシーポリシー|言語|Language"
+    r"著作権|免責事項|プライバシーポリシー|言語|Language|"
+    r"現在位置|ホーム\s*[>＞»]|トップページ\s*[>＞»]"
 )
 
 
@@ -104,33 +105,55 @@ def is_html_sendai_url(url: str) -> bool:
 
 def extract_clean_summary(soup: BeautifulSoup, max_len: int = 220) -> str:
     """
-    公式ページの本文エリアからヘッダーや補助機能を除き、
+    公式ページの本文エリアからヘッダー・補助機能・パンくずリスト（現在位置）を除き、
     案件の概要を説明している段落（p）を引用・抜粋する。
     """
-    # コピーしたツリー上で不要な要素を削除（日付抽出への影響を避けるため）
     content = soup.find("main") or soup.find("article") or soup.find("div", id="main") or soup
     content = BeautifulSoup(str(content), "html.parser")
 
+    # 不要な構造タグを削除
     for tag in content.find_all(["header", "nav", "footer", "aside", "script", "style", "noscript"]):
         tag.decompose()
+
+    # パンくずリスト（現在位置）の要素をクラス名・ID名から削除
+    for tag in content.find_all(
+        attrs={
+            "class": re.compile(r"pankuzu|breadcrumb|topicpath|pan|location", re.I),
+        }
+    ):
+        tag.decompose()
+    for tag in content.find_all(
+        attrs={
+            "id": re.compile(r"pankuzu|breadcrumb|topicpath|location", re.I),
+        }
+    ):
+        tag.decompose()
+
+    # 「現在位置」テキストを持つ親ブロック（p/div/ul）を削除
+    for el in content.find_all(["p", "div", "ul"]):
+        txt = " ".join(el.get_text(" ", strip=True).split())
+        if txt.startswith("現在位置") or re.match(r"^(?:ホーム|トップ)\s*[>＞»]", txt):
+            el.decompose()
 
     paragraphs: list[str] = []
     for p in content.find_all("p"):
         txt = " ".join(p.get_text(" ", strip=True).split())
+        if txt.count(">") >= 3 or txt.count("＞") >= 3 or txt.count("»") >= 3:
+            continue
         if len(txt) < 25:
             continue
         if NOISE_KEYWORDS.search(txt):
             continue
-        # すでに同じ文が先頭に入っていなければ追加
         if txt not in paragraphs:
             paragraphs.append(txt)
         if sum(len(s) for s in paragraphs) >= max_len:
             break
 
     if not paragraphs:
-        # <p> で取れなかった場合のフォールバック（div/li から短い説明を拾う）
         for el in content.find_all(["li", "dd"]):
             txt = " ".join(el.get_text(" ", strip=True).split())
+            if txt.count(">") >= 3 or txt.count("＞") >= 3 or txt.count("»") >= 3:
+                continue
             if 30 <= len(txt) <= 220 and not NOISE_KEYWORDS.search(txt):
                 paragraphs.append(txt)
                 break
@@ -297,52 +320,4 @@ def extract_items(index_html: str) -> list[dict]:
                 start_date, end_date = MANUAL_PERIODS[url]
                 is_closed = dt.date.fromisoformat(end_date) < today
 
-            is_extra = url in extra_url_set
-            if is_closed and not is_extra:
-                print(f"[SKIP closed] {title} ({start_date} - {end_date}) {url}")
-                continue
-            if url in MANUAL_SUMMARIES:
-                summary = MANUAL_SUMMARIES[url]
-            elif detail_summary:
-                summary = detail_summary
-
-        item_id = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
-        items.append(
-            {
-                "id": f"sendai-{item_id}",
-                "title": title,
-                "department": "仙台市",
-                "category": guess_category(title, f"{context} {summary}"),
-                "startDate": start_date,
-                "endDate": end_date,
-                "url": url,
-                "summary": summary,
-            }
-        )
-
-    return items
-
-
-def main() -> int:
-    index_html = fetch_html(TARGET_URL)
-    if not index_html:
-        print("[WARN] Failed to fetch index page; keeping existing comments.json", file=sys.stderr)
-        return 0
-
-    items = extract_items(index_html)
-    if not items:
-        print("[WARN] No items extracted; keeping existing comments.json", file=sys.stderr)
-        return 0
-
-    payload = {
-        "updated_at": dt.datetime.now(JST).isoformat(timespec="seconds"),
-        "source_url": TARGET_URL,
-        "items": items,
-    }
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {len(items)} items to {OUT_PATH}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+            is_extra = url in extra_url
