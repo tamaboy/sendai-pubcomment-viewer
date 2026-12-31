@@ -15,9 +15,15 @@ from bs4 import BeautifulSoup
 TARGET_URL = (
     "https://www.city.sendai.jp/kochotoke-kocho/shise/koho/kocho/sonota/comment/index.html"
 )
+EXTRA_URLS = [
+    (
+        "青葉通エリア空間構想（中間案）",
+        "https://www.city.sendai.jp/kukakuseri/aobadoriarikata/kukankoso/chukanan.html",
+    ),
+]
 OUT_PATH = Path("comments.json")
 JST = dt.timezone(dt.timedelta(hours=9))
-MAX_DETAIL_FETCHES = 60
+MAX_DETAIL_FETCHES = 120
 
 HEADERS = {
     "User-Agent": "sendai-pubcomment-viewer/1.1 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
@@ -159,6 +165,7 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
         summary,
     )
 
+
 def fetch_html(url: str) -> str | None:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=25)
@@ -200,6 +207,12 @@ def extract_items(index_html: str) -> list[dict]:
 
         seen_urls.add(url)
         candidates.append((title, url, context))
+
+    # 一覧ページで拾えなかった固定URLを候補に追加
+    for extra_title, extra_url in EXTRA_URLS:
+        if extra_url not in seen_urls:
+            seen_urls.add(extra_url)
+            candidates.append((extra_title, extra_url, extra_title))
 
     items: list[dict] = []
     fetched = 0
@@ -247,22 +260,4 @@ def main() -> int:
     index_html = fetch_html(TARGET_URL)
     if not index_html:
         print("[WARN] Failed to fetch index page; keeping existing comments.json", file=sys.stderr)
-        return 0
-
-    items = extract_items(index_html)
-    if not items:
-        print("[WARN] No items extracted; keeping existing comments.json", file=sys.stderr)
-        return 0
-
-    payload = {
-        "updated_at": dt.datetime.now(JST).isoformat(timespec="seconds"),
-        "source_url": TARGET_URL,
-        "items": items,
-    }
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {len(items)} items to {OUT_PATH}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+        return
