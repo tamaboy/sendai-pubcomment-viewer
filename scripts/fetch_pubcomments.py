@@ -36,20 +36,46 @@ JST = dt.timezone(dt.timedelta(hours=9))
 MAX_DETAIL_FETCHES = 120
 
 HEADERS = {
-    "User-Agent": "sendai-pubcomment-viewer/1.4 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
+    "User-Agent": "sendai-pubcomment-viewer/1.5 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
 }
 
 DATE_PATTERN = re.compile(
     r"(?:(?:令和|R)\s*\d+\s*年|\d{4}\s*年)\s*\d{1,2}\s*月\s*\d{1,2}\s*日"
 )
 
-# 概要文から除外したいヘッダー・補助機能・パンくず・定型文のキーワード
+# 概要文から除外したいヘッダー・補助機能・定型文
 NOISE_KEYWORDS = re.compile(
     r"JavaScript|本文へスキップ|閲覧補助機能|読み上げ|色合い変更|文字の大きさ|サイト内検索|"
     r"ページトップ|お問い合わせ先|Adobe Reader|PDF形式のファイル|外部サイトへリンク|"
-    r"著作権|免責事項|プライバシーポリシー|言語|Language|"
-    r"現在位置|ホーム\s*[>＞»]|トップページ\s*[>＞»]"
+    r"著作権|免責事項|プライバシーポリシー|言語|Language"
 )
+
+# パブリックコメント一覧から除外したい一般案内ページ
+EXCLUDE_TITLE_PATTERN = re.compile(
+    r"手続きの概要|メール配信|LINE公式|ページトップ|一覧へ戻る|案内図|お問い合わせ|ご意見・ご提案|その他広聴"
+)
+
+
+def strip_breadcrumb_prefix(text: str) -> str:
+    """先頭の「現在位置」「ホーム > ... > ページ名」を除去する。"""
+    s = re.sub(r"^現在位置\s*[:：]?\s*", "", text.strip())
+    # 「ホーム > A > B > タイトル」のように区切り記号が2回以上続く先頭を削る
+    s = re.sub(
+        r"^(?:ホーム|トップページ?)\s*(?:[>＞»]\s*[^ >＞»]+){2,}(?:\s+|$)",
+        "",
+        s,
+    )
+    # 残った先頭の「… > 」を念のため整理（短い見出し・パンくず片対策）
+    while True:
+        m = re.match(r"^[^。]{1,80}?\s*[>＞»]\s*", s)
+        if not m:
+            break
+        candidate = s[m.end() :].lstrip()
+        if len(candidate) >= 15:
+            s = candidate
+        else:
+            break
+    return s.strip()
 
 
 def parse_jp_date(text: str) -> dt.date | None:
@@ -105,40 +131,29 @@ def is_html_sendai_url(url: str) -> bool:
 
 def extract_clean_summary(soup: BeautifulSoup, max_len: int = 220) -> str:
     """
-    公式ページの本文エリアからヘッダー・補助機能・パンくずリスト（現在位置）を除き、
+    公式ページの本文エリアからヘッダー・補助機能・パンくずリストを除き、
     案件の概要を説明している段落（p）を引用・抜粋する。
     """
     content = soup.find("main") or soup.find("article") or soup.find("div", id="main") or soup
     content = BeautifulSoup(str(content), "html.parser")
 
-    # 不要な構造タグを削除
     for tag in content.find_all(["header", "nav", "footer", "aside", "script", "style", "noscript"]):
         tag.decompose()
 
-    # パンくずリスト（現在位置）の要素をクラス名・ID名から削除
     for tag in content.find_all(
-        attrs={
-            "class": re.compile(r"pankuzu|breadcrumb|topicpath|pan|location", re.I),
-        }
+        attrs={"class": re.compile(r"pankuzu|breadcrumb|topicpath|pan|location", re.I)}
     ):
         tag.decompose()
     for tag in content.find_all(
-        attrs={
-            "id": re.compile(r"pankuzu|breadcrumb|topicpath|location", re.I),
-        }
+        attrs={"id": re.compile(r"pankuzu|breadcrumb|topicpath|location", re.I)}
     ):
         tag.decompose()
-
-    # 「現在位置」テキストを持つ親ブロック（p/div/ul）を削除
-    for el in content.find_all(["p", "div", "ul"]):
-        txt = " ".join(el.get_text(" ", strip=True).split())
-        if txt.startswith("現在位置") or re.match(r"^(?:ホーム|トップ)\s*[>＞»]", txt):
-            el.decompose()
 
     paragraphs: list[str] = []
     for p in content.find_all("p"):
-        txt = " ".join(p.get_text(" ", strip=True).split())
-        if txt.count(">") >= 3 or txt.count("＞") >= 3 or txt.count("»") >= 3:
+        raw = " ".join(p.get_text(" ", strip=True).split())
+        txt = strip_breadcrumb_prefix(raw)
+        if txt.count(">") >= 2 or txt.count("＞") >= 2 or txt.count("»") >= 2:
             continue
         if len(txt) < 25:
             continue
@@ -151,14 +166,15 @@ def extract_clean_summary(soup: BeautifulSoup, max_len: int = 220) -> str:
 
     if not paragraphs:
         for el in content.find_all(["li", "dd"]):
-            txt = " ".join(el.get_text(" ", strip=True).split())
-            if txt.count(">") >= 3 or txt.count("＞") >= 3 or txt.count("»") >= 3:
+            raw = " ".join(el.get_text(" ", strip=True).split())
+            txt = strip_breadcrumb_prefix(raw)
+            if txt.count(">") >= 2 or txt.count("＞") >= 2 or txt.count("»") >= 2:
                 continue
             if 30 <= len(txt) <= 220 and not NOISE_KEYWORDS.search(txt):
                 paragraphs.append(txt)
                 break
 
-    summary = " ".join(paragraphs).strip()
+    summary = strip_breadcrumb_prefix(" ".join(paragraphs).strip())
     if len(summary) > max_len:
         summary = summary[:max_len].rstrip("、。 ") + "…"
     return summary
@@ -171,7 +187,6 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
     soup = BeautifulSoup(html, "html.parser")
     main = soup.find("main") or soup
 
-    # div を除外して行・項目単位でテキスト化（他セクションの日付混入を防ぐ）
     blocks: list[str] = []
     for el in main.find_all(["tr", "li", "dd", "p"]):
         txt = " ".join(el.get_text(" ", strip=True).split())
@@ -281,7 +296,7 @@ def extract_items(index_html: str) -> list[dict]:
         if url == TARGET_URL or url in seen_urls or not is_html_sendai_url(url):
             continue
 
-        if any(k in title for k in ("手続きの概要", "メール配信", "LINE公式", "ページトップ", "一覧へ戻る")):
+        if EXCLUDE_TITLE_PATTERN.search(title):
             continue
         if not re.search(r"パブリックコメント|意見募集|案|計画|条例|方針|募集", title):
             continue
@@ -310,7 +325,7 @@ def extract_items(index_html: str) -> list[dict]:
 
         start_date: str | None = None
         end_date: str | None = None
-        summary = context[:180] if context != title else ""
+        summary = strip_breadcrumb_prefix(context[:180]) if context != title else ""
 
         if detail_html:
             start_date, end_date, is_closed, detail_summary = extract_period_from_detail(
@@ -320,4 +335,52 @@ def extract_items(index_html: str) -> list[dict]:
                 start_date, end_date = MANUAL_PERIODS[url]
                 is_closed = dt.date.fromisoformat(end_date) < today
 
-            is_extra = url in extra_url
+            is_extra = url in extra_url_set
+            if is_closed and not is_extra:
+                print(f"[SKIP closed] {title} ({start_date} - {end_date}) {url}")
+                continue
+            if url in MANUAL_SUMMARIES:
+                summary = MANUAL_SUMMARIES[url]
+            elif detail_summary:
+                summary = detail_summary
+
+        item_id = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+        items.append(
+            {
+                "id": f"sendai-{item_id}",
+                "title": title,
+                "department": "仙台市",
+                "category": guess_category(title, f"{context} {summary}"),
+                "startDate": start_date,
+                "endDate": end_date,
+                "url": url,
+                "summary": summary,
+            }
+        )
+
+    return items
+
+
+def main() -> int:
+    index_html = fetch_html(TARGET_URL)
+    if not index_html:
+        print("[WARN] Failed to fetch index page; keeping existing comments.json", file=sys.stderr)
+        return 0
+
+    items = extract_items(index_html)
+    if not items:
+        print("[WARN] No items extracted; keeping existing comments.json", file=sys.stderr)
+        return 0
+
+    payload = {
+        "updated_at": dt.datetime.now(JST).isoformat(timespec="seconds"),
+        "source_url": TARGET_URL,
+        "items": items,
+    }
+    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[OK] Wrote {len(items)} items to {OUT_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
