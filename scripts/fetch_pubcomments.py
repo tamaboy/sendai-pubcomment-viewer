@@ -28,16 +28,26 @@ MANUAL_PERIODS: dict[str, tuple[str, str]] = {
         "2027-01-18",
     ),
 }
+# 特定の案件だけ概要文を手動で指定したい場合に使用（空のままでOK）
+MANUAL_SUMMARIES: dict[str, str] = {}
+
 OUT_PATH = Path("comments.json")
 JST = dt.timezone(dt.timedelta(hours=9))
 MAX_DETAIL_FETCHES = 120
 
 HEADERS = {
-    "User-Agent": "sendai-pubcomment-viewer/1.2 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
+    "User-Agent": "sendai-pubcomment-viewer/1.3 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
 }
 
 DATE_PATTERN = re.compile(
     r"(?:(?:令和|R)\s*\d+\s*年|\d{4}\s*年)\s*\d{1,2}\s*月\s*\d{1,2}\s*日"
+)
+
+# 概要文から除外したいヘッダー・補助機能・定型文のキーワード
+NOISE_KEYWORDS = re.compile(
+    r"JavaScript|本文へスキップ|閲覧補助機能|読み上げ|色合い変更|文字の大きさ|サイト内検索|"
+    r"ページトップ|お問い合わせ先|Adobe Reader|PDF形式のファイル|外部サイトへリンク|"
+    r"著作権|免責事項|プライバシーポリシー|言語|Language"
 )
 
 
@@ -92,6 +102,45 @@ def is_html_sendai_url(url: str) -> bool:
     return True
 
 
+def extract_clean_summary(soup: BeautifulSoup, max_len: int = 220) -> str:
+    """
+    公式ページの本文エリアからヘッダーや補助機能を除き、
+    案件の概要を説明している段落（p）を引用・抜粋する。
+    """
+    # コピーしたツリー上で不要な要素を削除（日付抽出への影響を避けるため）
+    content = soup.find("main") or soup.find("article") or soup.find("div", id="main") or soup
+    content = BeautifulSoup(str(content), "html.parser")
+
+    for tag in content.find_all(["header", "nav", "footer", "aside", "script", "style", "noscript"]):
+        tag.decompose()
+
+    paragraphs: list[str] = []
+    for p in content.find_all("p"):
+        txt = " ".join(p.get_text(" ", strip=True).split())
+        if len(txt) < 25:
+            continue
+        if NOISE_KEYWORDS.search(txt):
+            continue
+        # すでに同じ文が先頭に入っていなければ追加
+        if txt not in paragraphs:
+            paragraphs.append(txt)
+        if sum(len(s) for s in paragraphs) >= max_len:
+            break
+
+    if not paragraphs:
+        # <p> で取れなかった場合のフォールバック（div/li から短い説明を拾う）
+        for el in content.find_all(["li", "dd"]):
+            txt = " ".join(el.get_text(" ", strip=True).split())
+            if 30 <= len(txt) <= 220 and not NOISE_KEYWORDS.search(txt):
+                paragraphs.append(txt)
+                break
+
+    summary = " ".join(paragraphs).strip()
+    if len(summary) > max_len:
+        summary = summary[:max_len].rstrip("、。 ") + "…"
+    return summary
+
+
 def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, str | None, bool, str]:
     """
     個別ページから (startDate, endDate, is_closed, summary) を抽出する。
@@ -108,7 +157,6 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
 
     full_text = " ".join(main.get_text(" ", strip=True).split())
 
-    # 「募集期間」「提出期限」などの見出し直後を優先的に抽出
     focused_chunks: list[str] = []
     for m in re.finditer(
         r"(?:意見募集期間|募集期間|実施期間|提出期限|募集期限|受付期間).{0,140}",
@@ -138,7 +186,6 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
     end_dt: dt.date | None = None
 
     if candidate_pairs:
-        # 終了日が今日以降（受付中・予定）のペアを優先し、なければ最後のペアを採用
         active_pairs = [p for p in candidate_pairs if p[1] >= today]
         start_dt, end_dt = active_pairs[0] if active_pairs else candidate_pairs[-1]
     else:
@@ -170,7 +217,7 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
     if has_closed_phrase and not (end_dt and end_dt >= today):
         is_closed = True
 
-    summary = full_text[:180]
+    summary = extract_clean_summary(soup)
     return (
         start_dt.isoformat() if start_dt else None,
         end_dt.isoformat() if end_dt else None,
@@ -254,7 +301,9 @@ def extract_items(index_html: str) -> list[dict]:
             if is_closed and not is_extra:
                 print(f"[SKIP closed] {title} ({start_date} - {end_date}) {url}")
                 continue
-            if detail_summary:
+            if url in MANUAL_SUMMARIES:
+                summary = MANUAL_SUMMARIES[url]
+            elif detail_summary:
                 summary = detail_summary
 
         item_id = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
