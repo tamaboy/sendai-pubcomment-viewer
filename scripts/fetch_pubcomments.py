@@ -21,12 +21,19 @@ EXTRA_URLS = [
         "https://www.city.sendai.jp/kukakuseri/aobadoriarikata/kukankoso/chukanan.html",
     ),
 ]
+# 必要に応じて URL ごとの期間を強制上書き（YYYY-MM-DD）
+MANUAL_PERIODS: dict[str, tuple[str, str]] = {
+    "https://www.city.sendai.jp/kukakuseri/aobadoriarikata/kukankoso/chukanan.html": (
+        "2026-12-18",
+        "2027-01-18",
+    ),
+}
 OUT_PATH = Path("comments.json")
 JST = dt.timezone(dt.timedelta(hours=9))
 MAX_DETAIL_FETCHES = 120
 
 HEADERS = {
-    "User-Agent": "sendai-pubcomment-viewer/1.1 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
+    "User-Agent": "sendai-pubcomment-viewer/1.2 (+https://github.com/tamaboy/sendai-pubcomment-viewer)"
 }
 
 DATE_PATTERN = re.compile(
@@ -92,14 +99,63 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
     soup = BeautifulSoup(html, "html.parser")
     main = soup.find("main") or soup
 
-    # 表やリストの行単位でテキスト化（セル間の結合抜けを防ぐ）
+    # div を除外して行・項目単位でテキスト化（他セクションの日付混入を防ぐ）
     blocks: list[str] = []
-    for el in main.find_all(["tr", "li", "dd", "p", "div"]):
+    for el in main.find_all(["tr", "li", "dd", "p"]):
         txt = " ".join(el.get_text(" ", strip=True).split())
-        if 4 <= len(txt) <= 400:
+        if 4 <= len(txt) <= 300:
             blocks.append(txt)
 
     full_text = " ".join(main.get_text(" ", strip=True).split())
+
+    # 「募集期間」「提出期限」などの見出し直後を優先的に抽出
+    focused_chunks: list[str] = []
+    for m in re.finditer(
+        r"(?:意見募集期間|募集期間|実施期間|提出期限|募集期限|受付期間).{0,140}",
+        full_text,
+    ):
+        focused_chunks.append(m.group(0))
+
+    period_keywords = re.compile(r"募集期間|意見募集期間|提出期限|募集期限|受付期間|まで")
+    period_blocks = [b for b in blocks if period_keywords.search(b) and DATE_PATTERN.search(b)]
+
+    range_pattern = re.compile(
+        rf"({DATE_PATTERN.pattern})\s*(?:〜|～|\-|－|–|—|から)\s*({DATE_PATTERN.pattern})"
+    )
+
+    candidate_pairs: list[tuple[dt.date, dt.date]] = []
+    for chunk in focused_chunks + period_blocks:
+        for m in range_pattern.finditer(chunk):
+            d1 = parse_jp_date(m.group(1))
+            d2 = parse_jp_date(m.group(2))
+            if d1 and d2:
+                start_d, end_d = (d1, d2) if d1 <= d2 else (d2, d1)
+                pair = (start_d, end_d)
+                if pair not in candidate_pairs:
+                    candidate_pairs.append(pair)
+
+    start_dt: dt.date | None = None
+    end_dt: dt.date | None = None
+
+    if candidate_pairs:
+        # 終了日が今日以降（受付中・予定）のペアを優先し、なければ最後のペアを採用
+        active_pairs = [p for p in candidate_pairs if p[1] >= today]
+        start_dt, end_dt = active_pairs[0] if active_pairs else candidate_pairs[-1]
+    else:
+        search_pool = focused_chunks or period_blocks
+        dates: list[dt.date] = []
+        for chunk in search_pool:
+            for raw in DATE_PATTERN.findall(chunk):
+                d = parse_jp_date(raw)
+                if d and d not in dates:
+                    dates.append(d)
+        if len(dates) >= 2:
+            start_dt, end_dt = dates[0], dates[1]
+        elif len(dates) == 1:
+            if re.search(r"(?:まで|期限|締切)", " ".join(search_pool)):
+                end_dt = dates[0]
+            else:
+                start_dt = dates[0]
 
     closed_patterns = [
         r"意見募集は終了",
@@ -110,52 +166,9 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
     ]
     has_closed_phrase = any(re.search(p, full_text) for p in closed_patterns)
 
-    # 期間・期限・締切を含むブロックを優先
-    period_keywords = re.compile(r"期間|期限|締切|募集|受付|意見|提出|まで")
-    period_blocks = [b for b in blocks if period_keywords.search(b) and DATE_PATTERN.search(b)]
-
-    # 1. 「開始日 〜 終了日」のペアを優先探索
-    range_pattern = re.compile(
-        rf"({DATE_PATTERN.pattern})\s*(?:〜|～|\-|－|–|—|から)\s*({DATE_PATTERN.pattern})"
-    )
-
-    start_dt: dt.date | None = None
-    end_dt: dt.date | None = None
-
-    search_pool = period_blocks if period_blocks else [full_text]
-    for chunk in search_pool:
-        m = range_pattern.search(chunk)
-        if m:
-            d1 = parse_jp_date(m.group(1))
-            d2 = parse_jp_date(m.group(2))
-            if d1 and d2:
-                start_dt, end_dt = (d1, d2) if d1 <= d2 else (d2, d1)
-                break
-
-    # 2. ペアが見つからなければ、期間ブロック内の日付を列挙
-    if not start_dt and not end_dt:
-        dates: list[dt.date] = []
-        for chunk in search_pool:
-            for raw in DATE_PATTERN.findall(chunk):
-                d = parse_jp_date(raw)
-                if d and d not in dates:
-                    dates.append(d)
-            if dates:
-                break
-
-        if len(dates) >= 2:
-            start_dt, end_dt = dates[0], dates[1]
-        elif len(dates) == 1:
-            target_for_check = " ".join(period_blocks[:3]) if period_blocks else full_text[:1000]
-            if re.search(r"(?:まで|期限|締切)", target_for_check):
-                end_dt = dates[0]
-            else:
-                start_dt = dates[0]
-
     is_closed = bool(end_dt and end_dt < today)
-    if has_closed_phrase and not re.search(r"これから実施|募集予定", full_text):
-        if not (end_dt and end_dt >= today):
-            is_closed = True
+    if has_closed_phrase and not (end_dt and end_dt >= today):
+        is_closed = True
 
     summary = full_text[:180]
     return (
@@ -209,7 +222,6 @@ def extract_items(index_html: str) -> list[dict]:
         seen_urls.add(url)
         candidates.append((title, url, context))
 
-    # 一覧ページで拾えなかった固定URLを候補に追加
     for extra_title, extra_url in EXTRA_URLS:
         if extra_url not in seen_urls:
             seen_urls.add(extra_url)
@@ -234,12 +246,14 @@ def extract_items(index_html: str) -> list[dict]:
             start_date, end_date, is_closed, detail_summary = extract_period_from_detail(
                 detail_html, today
             )
+            if url in MANUAL_PERIODS:
+                start_date, end_date = MANUAL_PERIODS[url]
+                is_closed = dt.date.fromisoformat(end_date) < today
+
             is_extra = url in extra_url_set
             if is_closed and not is_extra:
                 print(f"[SKIP closed] {title} ({start_date} - {end_date}) {url}")
                 continue
-            if is_closed and is_extra:
-                print(f"[KEEP extra despite closed flag] {title} ({start_date} - {end_date}) {url}")
             if detail_summary:
                 summary = detail_summary
 
