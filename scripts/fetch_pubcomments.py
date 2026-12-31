@@ -221,6 +221,7 @@ def extract_items(index_html: str) -> list[dict]:
                 detail_html, today
             )
             if is_closed:
+                print(f"[SKIP closed] {title} ({start_date} - {end_date}) {url}")
                 continue
             if detail_summary:
                 summary = detail_summary
