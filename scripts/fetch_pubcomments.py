@@ -184,6 +184,7 @@ def extract_items(index_html: str) -> list[dict]:
 
     candidates: list[tuple[str, str, str]] = []
     seen_urls: set[str] = set()
+    extra_url_set = {extra_url for _, extra_url in EXTRA_URLS}
 
     for a in main.find_all("a", href=True):
         title = " ".join(a.get_text(" ", strip=True).split())
@@ -233,9 +234,12 @@ def extract_items(index_html: str) -> list[dict]:
             start_date, end_date, is_closed, detail_summary = extract_period_from_detail(
                 detail_html, today
             )
-            if is_closed:
+            is_extra = url in extra_url_set
+            if is_closed and not is_extra:
                 print(f"[SKIP closed] {title} ({start_date} - {end_date}) {url}")
                 continue
+            if is_closed and is_extra:
+                print(f"[KEEP extra despite closed flag] {title} ({start_date} - {end_date}) {url}")
             if detail_summary:
                 summary = detail_summary
 
@@ -260,4 +264,22 @@ def main() -> int:
     index_html = fetch_html(TARGET_URL)
     if not index_html:
         print("[WARN] Failed to fetch index page; keeping existing comments.json", file=sys.stderr)
-        return
+        return 0
+
+    items = extract_items(index_html)
+    if not items:
+        print("[WARN] No items extracted; keeping existing comments.json", file=sys.stderr)
+        return 0
+
+    payload = {
+        "updated_at": dt.datetime.now(JST).isoformat(timespec="seconds"),
+        "source_url": TARGET_URL,
+        "items": items,
+    }
+    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[OK] Wrote {len(items)} items to {OUT_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
