@@ -82,13 +82,19 @@ def is_html_sendai_url(url: str) -> bool:
 def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, str | None, bool, str]:
     """
     個別ページから (startDate, endDate, is_closed, summary) を抽出する。
-    is_closed が True の場合は募集終了・結果公表とみなす。
     """
     soup = BeautifulSoup(html, "html.parser")
     main = soup.find("main") or soup
-    text = " ".join(main.get_text(" ", strip=True).split())
 
-    # 「意見募集は終了しました」「結果の公表」などの強い終了サイン
+    # 表やリストの行単位でテキスト化（セル間の結合抜けを防ぐ）
+    blocks: list[str] = []
+    for el in main.find_all(["tr", "li", "dd", "p", "div"]):
+        txt = " ".join(el.get_text(" ", strip=True).split())
+        if 4 <= len(txt) <= 400:
+            blocks.append(txt)
+
+    full_text = " ".join(main.get_text(" ", strip=True).split())
+
     closed_patterns = [
         r"意見募集は終了",
         r"募集を終了",
@@ -96,57 +102,62 @@ def extract_period_from_detail(html: str, today: dt.date) -> tuple[str | None, s
         r"パブリックコメントの結果",
         r"意見募集の結果",
     ]
-    has_closed_phrase = any(re.search(p, text) for p in closed_patterns)
+    has_closed_phrase = any(re.search(p, full_text) for p in closed_patterns)
 
-    # 募集期間・締切周辺を優先的に抜く
-    period_chunks: list[str] = []
-    for m in re.finditer(
-        r"(?:募集期間|意見募集期間|実施期間|提出期限|募集期限|受付期間).{0,120}",
-        text,
-    ):
-        period_chunks.append(m.group(0))
+    # 期間・期限・締切を含むブロックを優先
+    period_keywords = re.compile(r"期間|期限|締切|募集|受付|意見|提出|まで")
+    period_blocks = [b for b in blocks if period_keywords.search(b) and DATE_PATTERN.search(b)]
 
-    target_text = " / ".join(period_chunks) if period_chunks else text[:2000]
+    # 1. 「開始日 〜 終了日」のペアを優先探索
+    range_pattern = re.compile(
+        rf"({DATE_PATTERN.pattern})\s*(?:〜|～|\-|－|–|—|から)\s*({DATE_PATTERN.pattern})"
+    )
 
-    dates: list[dt.date] = []
-    for raw in DATE_PATTERN.findall(target_text):
-        d = parse_jp_date(raw)
-        if d:
-            dates.append(d)
+    start_dt: dt.date | None = None
+    end_dt: dt.date | None = None
 
-    # 重複除去しつつ順序維持
-    unique_dates: list[dt.date] = []
-    for d in dates:
-        if d not in unique_dates:
-            unique_dates.append(d)
+    search_pool = period_blocks if period_blocks else [full_text]
+    for chunk in search_pool:
+        m = range_pattern.search(chunk)
+        if m:
+            d1 = parse_jp_date(m.group(1))
+            d2 = parse_jp_date(m.group(2))
+            if d1 and d2:
+                start_dt, end_dt = (d1, d2) if d1 <= d2 else (d2, d1)
+                break
 
-    start_date: dt.date | None = None
-    end_date: dt.date | None = None
+    # 2. ペアが見つからなければ、期間ブロック内の日付を列挙
+    if not start_dt and not end_dt:
+        dates: list[dt.date] = []
+        for chunk in search_pool:
+            for raw in DATE_PATTERN.findall(chunk):
+                d = parse_jp_date(raw)
+                if d and d not in dates:
+                    dates.append(d)
+            if dates:
+                break
 
-    if len(unique_dates) >= 2:
-        start_date, end_date = unique_dates[0], unique_dates[1]
-    elif len(unique_dates) == 1:
-        # 「〜まで」「期限」「締切」付近なら終了日、それ以外は開始日扱い
-        if re.search(r"(?:まで|期限|締切)", target_text):
-            end_date = unique_dates[0]
-        else:
-            start_date = unique_dates[0]
+        if len(dates) >= 2:
+            start_dt, end_dt = dates[0], dates[1]
+        elif len(dates) == 1:
+            target_for_check = " ".join(period_blocks[:3]) if period_blocks else full_text[:1000]
+            if re.search(r"(?:まで|期限|締切)", target_for_check):
+                end_dt = dates[0]
+            else:
+                start_dt = dates[0]
 
-    # 終了日が過去なら終了扱い
-    is_closed = bool(end_date and end_date < today)
-    if has_closed_phrase and not re.search(r"これから実施|募集予定|令和\d+年\d+月\d+日から", text):
-        # 期間が取れていて未来日なら残す、取れなければ終了扱い
-        if not (end_date and end_date >= today):
+    is_closed = bool(end_dt and end_dt < today)
+    if has_closed_phrase and not re.search(r"これから実施|募集予定", full_text):
+        if not (end_dt and end_dt >= today):
             is_closed = True
 
-    summary = text[:180]
+    summary = full_text[:180]
     return (
-        start_date.isoformat() if start_date else None,
-        end_date.isoformat() if end_date else None,
+        start_dt.isoformat() if start_dt else None,
+        end_dt.isoformat() if end_dt else None,
         is_closed,
         summary,
     )
-
 
 def fetch_html(url: str) -> str | None:
     try:
