@@ -54,6 +54,7 @@ def guess_category(title: str, context: str) -> str:
 def extract_items(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     main = soup.find("main") or soup
+    today = dt.datetime.now(JST).date()
 
     items: list[dict] = []
     seen_urls: set[str] = set()
@@ -70,8 +71,8 @@ def extract_items(html: str) -> list[dict]:
         if url == TARGET_URL or url in seen_urls:
             continue
 
-        # 周辺テキストから募集期間や見出し（募集中／募集予定など）を推定
-        parent = a.find_parent(["li", "tr", "div", "article", "section"])
+        # 他の案件の日付まで拾わないよう、最小単位の親要素（li / tr / dd / p）だけに絞る
+        parent = a.find_parent(["li", "tr", "dd", "p"])
         context = " ".join(parent.get_text(" ", strip=True).split()) if parent else title
 
         # 案内・ナビリンクの除外
@@ -90,6 +91,14 @@ def extract_items(html: str) -> list[dict]:
         end_date = parse_reiwa_date(dates[1]) if len(dates) >= 2 else (
             parse_reiwa_date(dates[0]) if len(dates) == 1 else None
         )
+
+        # 終了日が過去（今日より前）の案件は除外する
+        if end_date:
+            try:
+                if dt.date.fromisoformat(end_date) < today:
+                    continue
+            except ValueError:
+                pass
 
         item_id = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
         items.append(
